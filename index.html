@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Calculator – Media Pembelajaran Determinan Matriks</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MathJax untuk render rumus matematika yang rapi -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\(', '\)']],
+                displayMath: [['$$', '$$'], ['\[', '\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <!-- Navigasi Utama -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#beranda" class="logo">Matrix<span>Calculator</span></a>
+            <nav class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#materi">Materi</a>
+                <a href="#kalkulator">Kalkulator</a>
+                <a href="#latihan">Latihan</a>
+                <a href="#ringkasan">Ringkasan</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- A. Beranda -->
+    <section id="beranda" class="hero">
+        <div class="container hero-content">
+            <span class="badge">Media Pembelajaran Matematika SMA</span>
+            <h1>Matrix Calculator</h1>
+            <p class="subtitle">Belajar Determinan Matriks dengan Mudah dan Interaktif</p>
+            <p class="hero-desc">
+                Pahami konsep dasar, pelajari rumus determinan matriks ordo 2 × 2 dan 3 × 3, 
+                hitung elemen matriks secara otomatis lengkap dengan langkah penyelesaian yang runtut, 
+                serta uji pemahamanmu melalui soal latihan interaktif.
+            </p>
+            <div class="hero-buttons">
+                <a href="#materi" class="btn btn-outline">Pelajari Materi</a>
+                <a href="#kalkulator" class="btn btn-primary">Mulai Kalkulator</a>
+                <a href="#latihan" class="btn btn-outline">Kerjakan Latihan</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+
+        <!-- B. Materi -->
+        <section id="materi" class="card section-card">
+            <div class="section-header">
+                <h2>1. Materi Pembelajaran Determinan Matriks</h2>
+                <p>Pelajari konsep dasar dan cara menghitung determinan secara bertahap.</p>
+            </div>
+
+            <div class="materi-grid">
+                <div class="materi-box">
+                    <h3>A. Pengertian Matriks</h3>
+                    <p>
+                        <strong>Matriks</strong> adalah susunan bilangan berbentuk persegi atau persegi panjang yang diatur menurut baris (mendatar) dan kolom (tegak), serta diapit oleh tanda kurung siku $[ \ ]$ atau kurung biasa $( \ )$. Ukuran matriks disebut <strong>ordo</strong>, dinyatakan dalam bentuk <em>jumlah baris × jumlah kolom</em>.
+                    </p>
+                </div>
+
+                <div class="materi-box">
+                    <h3>B. Pengertian Determinan Matriks</h3>
+                    <p>
+                        <strong>Determinan</strong> adalah nilai skalar (bilangan tunggal) yang dapat dihitung dari unsur-unsur suatu <strong>matriks persegi</strong> (matriks dengan jumlah baris sama dengan jumlah kolom, seperti $2 	imes 2$ atau $3 	imes 3$). Determinan matriks $A$ dinotasikan sebagai $\det(A)$ atau $|A|$.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Materi 2x2 -->
+            <div class="formula-block">
+                <h3>C. Determinan Matriks Ordo 2 × 2</h3>
+                <p>Untuk matriks persegi $A$ berordo $2 	imes 2$:</p>
+                <div class="math-display">
+                    $$A = egin{bmatrix} a & b \ c & d \end{bmatrix}$$
+                </div>
+                <p>Rumus determinannya adalah selisih antara hasil kali diagonal utama ($a 	imes d$) dengan diagonal samping ($b 	imes c$):</p>
+                <div class="math-highlight">
+                    $$\det(A) = ad - bc$$
+                </div>
+                <p class="symbol-note">
+                    <strong>Keterangan simbol:</strong> $a$ = baris 1 kolom 1, $b$ = baris 1 kolom 2, $c$ = baris 2 kolom 1, $d$ = baris 2 kolom 2.
+                </p>
+                <div class="example-box">
+                    <strong>Contoh Perhitungan Ordo 2 × 2:</strong>
+                    <p>Diketahui $A = egin{bmatrix} 2 & 3 \ 1 & 4 \end{bmatrix}$. Tentukan $\det(A)$!</p>
+                    <p><strong>Penyelesaian:</strong></p>
+                    <ul>
+                        <li>Diketahui: $a = 2, b = 3, c = 1, d = 4$</li>
+                        <li>$\det(A) = (2 	imes 4) - (3 	imes 1)$</li>
+                        <li>$\det(A) = 8 - 3 = \mathbf{5}$</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Materi 3x3 -->
+            <div class="formula-block">
+                <h3>D. Determinan Matriks Ordo 3 × 3 (Ekspansi Kofaktor Baris Pertama)</h3>
+                <p>Untuk matriks persegi $A$ berordo $3 	imes 3$:</p>
+                <div class="math-display">
+                    $$A = egin{bmatrix} a & b & c \ d & e & f \ g & h & i \end{bmatrix}$$
+                </div>
+                <p>Rumus determinan menggunakan metode <strong>ekspansi kofaktor pada baris pertama</strong> adalah:</p>
+                <div class="math-highlight">
+                    $$\det(A) = a(ei - fh) - b(di - fg) + c(dh - eg)$$
+                </div>
+                <p class="symbol-note">
+                    <strong>Keterangan:</strong> Setiap elemen baris pertama ($a, b, c$) dikalikan dengan determinan sub-matriks $2 	imes 2$ (minor) yang diperoleh dengan menutup baris dan kolom elemen tersebut, dengan pola tanda selang-seling ($+, -, +$).
+                </p>
+                <div class="example-box">
+                    <strong>Contoh Perhitungan Ordo 3 × 3:</strong>
+                    <p>Diketahui $A = egin{bmatrix} 1 & 2 & 3 \ 0 & 1 & 4 \ 5 & 6 & 0 \end{bmatrix}$. Tentukan $\det(A)$!</p>
+                    <p><strong>Penyelesaian:</strong></p>
+                    <ul>
+                        <li>$\det(A) = 1(1 \cdot 0 - 4 \cdot 6) - 2(0 \cdot 0 - 4 \cdot 5) + 3(0 \cdot 6 - 1 \cdot 5)$</li>
+                        <li>$\det(A) = 1(0 - 24) - 2(0 - 20) + 3(0 - 5)$</li>
+                        <li>$\det(A) = 1(-24) - 2(-20) + 3(-5)$</li>
+                        <li>$\det(A) = -24 + 40 - 15 = \mathbf{1}$</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. Kalkulator Determinan & D. Hasil -->
+        <section id="kalkulator" class="card section-card">
+            <div class="section-header">
+                <h2>2. Kalkulator Determinan Interaktif</h2>
+                <p>Pilih ordo matriks, masukkan angka (bilangan bulat atau desimal), lalu tekan Hitung Determinan.</p>
+            </div>
+
+            <div class="calc-controls">
+                <label for="ordo-select"><strong>Pilih Ordo Matriks:</strong></label>
+                <select id="ordo-select" class="select-input">
+                    <option value="2">Ordo 2 × 2</option>
+                    <option value="3">Ordo 3 × 3</option>
+                </select>
+            </div>
+
+            <!-- Kontainer Input Matriks Dinamis -->
+            <div class="matrix-input-wrapper">
+                <div class="matrix-label"><strong>A =</strong></div>
+                <div class="matrix-bracket-container">
+                    <div id="matrix-grid" class="matrix-grid grid-2">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesan Error Validasi -->
+            <div id="error-message" class="alert alert-error hidden" role="alert"></div>
+
+            <!-- Tombol Aksi -->
+            <div class="calc-actions">
+                <button type="button" id="btn-hitung" class="btn btn-primary">Hitung Determinan</button>
+                <button type="button" id="btn-reset" class="btn btn-secondary">Reset</button>
+            </div>
+
+            <!-- D. Hasil dan Langkah Penyelesaian -->
+            <div id="result-panel" class="result-panel hidden">
+                <h3>Hasil dan Langkah Penyelesaian</h3>
+                <div id="step-output" class="step-output">
+                    <!-- Langkah-langkah perhitungan ditampilkan di sini -->
+                </div>
+            </div>
+        </section>
+
+        <!-- E. Latihan Soal -->
+        <section id="latihan" class="card section-card">
+            <div class="section-header">
+                <h2>3. Latihan Soal Interaktif</h2>
+                <p>Uji pemahamanmu dengan menyelesaikan soal determinan matriks berikut ini.</p>
+            </div>
+
+            <div id="quiz-container" class="quiz-container">
+                <!-- Soal-soal latihan dirender oleh JavaScript -->
+            </div>
+
+            <div class="quiz-actions">
+                <button type="button" id="btn-periksa" class="btn btn-primary">Periksa Jawaban</button>
+                <button type="button" id="btn-reset-latihan" class="btn btn-secondary">Ulangi Latihan</button>
+            </div>
+
+            <div id="quiz-summary" class="quiz-summary hidden"></div>
+        </section>
+
+        <!-- F. Ringkasan -->
+        <section id="ringkasan" class="card section-card summary-card">
+            <div class="section-header">
+                <h2>4. Ringkasan Rumus</h2>
+                <p>Catatan cepat untuk mengingat rumus determinan matriks persegi.</p>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <h3>Matriks Ordo 2 × 2</h3>
+                    <p>Untuk $A = egin{bmatrix} a & b \ c & d \end{bmatrix}$</p>
+                    <div class="summary-formula">$\det(A) = ad - bc$</div>
+                </div>
+                <div class="summary-item">
+                    <h3>Matriks Ordo 3 × 3</h3>
+                    <p>Untuk $A = egin{bmatrix} a & b & c \ d & e & f \ g & h & i \end{bmatrix}$ (Ekspansi Baris Pertama)</p>
+                    <div class="summary-formula">$\det(A) = a(ei - fh) - b(di - fg) + c(dh - eg)$</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Matrix Calculator – Media Pembelajaran Determinan Matriks.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
